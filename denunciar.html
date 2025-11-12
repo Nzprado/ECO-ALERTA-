@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)file:///C:/Users/lumur/Desktop/puluica%C3%A7%C3%A3o/denunciar.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoAlert - Denunciar Poluição</title>
+    <link rel="stylesheet" href="./styles.css">
+    <style>
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 14px;
+        }
+        .file-upload {
+            border: 2px dashed #4CAF50;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            background: #f9f9f9;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .file-upload:hover {
+            background: #f0f8f0;
+            border-color: #45a049;
+        }
+        .file-upload input[type="file"] {
+            display: none;
+        }
+        .urgency-select {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        .urgency-option {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 2px;
+        }
+        .urgency-option.selected {
+            border-color: #F44336;
+            background: #ffebee;
+            color: #F44336;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            margin-top: 10px;
+            display: none;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            border-radius: 2px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="phone">
+        <div class="screen">
+            <div class="center" style="padding-top: 20px;">
+                <h2 style="color: #F44336; font-weight: 700; margin-bottom: 25px;">📢 Denunciar Poluição</h2>
+                <form id="reportForm" onsubmit="submitReport(event)">
+                    <div class="form-group">
+                        <label>🏷️ Tipo de Poluição</label>
+                        <select class="input" required="">
+                            <option value="">Selecione o tipo</option>
+                            <option value="agua">Poluição da Água</option>
+                            <option value="ar">Poluição do Ar</option>
+                            <option value="solo">Poluição do Solo</option>
+                            <option value="ruido">Poluição Sonora</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>📸 Foto da Poluição</label>
+                        <div class="file-upload" onclick="document.getElementById(&#39;photo&#39;).click()">
+                            <div style="font-size: 24px; margin-bottom: 10px;">📷</div>
+                            <p style="margin: 0; font-weight: 500;">Clique para adicionar foto</p>
+                            <p style="margin: 5px 0 0 0; font-size: 12px; color: #666;">PNG, JPG até 10MB</p>
+                        </div>
+                        <input type="file" id="photo" class="input" accept="image/*" required="" style="display: none;">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>📝 Descrição Detalhada</label>
+                        <textarea class="input" placeholder="Descreva a poluição observada, incluindo quando ocorreu e possíveis causas..." rows="4" required=""></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>📍 Localização</label>
+                        <input type="text" class="input" placeholder="Endereço completo ou coordenadas GPS" required="">
+                        <button type="button" style="margin-top: 8px; background: #2196F3; color: white; border: none; padding: 8px 16px; border-radius: 20px; font-size: 12px; cursor: pointer;">📍 Usar localização atual</button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>🚨 Nível de Urgência</label>
+                        <div class="urgency-select">
+                            <div class="urgency-option" data-urgency="baixo">Baixo</div>
+                            <div class="urgency-option" data-urgency="medio">Médio</div>
+                            <div class="urgency-option selected" data-urgency="alto">Alto</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="background: linear-gradient(135deg, #F44336, #D32F2F); margin-top: 20px;">🚀 Enviar Denúncia</button>
+                </form>
+                
+                <div class="success-message" id="successMessage">
+                    <div style="font-size: 24px; margin-bottom: 10px;">✅</div>
+                    <h3>Obrigado por ajudar o planeta!</h3>
+                    <p>Sua denúncia foi enviada com sucesso e será analisada pelas autoridades competentes.</p>
+                </div>
+                
+                <a href="file:///C:/Users/lumur/Desktop/puluica%C3%A7%C3%A3o/home.html" class="btn" style="margin-top: 15px; background: linear-gradient(135deg, #9E9E9E, #757575);">⬅️ Voltar</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Seleção de urgência
+        document.querySelectorAll('.urgency-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.urgency-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        function submitReport(event) {
+            event.preventDefault();
+            const form = document.getElementById('reportForm');
+            const progressBar = document.getElementById('progressBar');
+            const progressFill = document.getElementById('progressFill');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Mostrar barra de progresso
+            progressBar.style.display = 'block';
+            progressFill.style.width = '0%';
+            
+            // Simular upload
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                progressFill.style.width = progress + '%';
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    // Esconder formulário e mostrar sucesso
+                    form.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    setTimeout(() => {
+                        form.reset();
+                        form.style.display = 'block';
+                        successMessage.style.display = 'none';
+                        progressBar.style.display = 'none';
+                        // Resetar urgência
+                        document.querySelectorAll('.urgency-option').forEach(opt => opt.classList.remove('selected'));
+                        document.querySelector('[data-urgency="alto"]').classList.add('selected');
+                    }, 3000);
+                }
+            }, 200);
+        }
+    </script>
+
+
+</body></html>

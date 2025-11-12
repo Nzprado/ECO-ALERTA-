@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)file:///C:/Users/lumur/Desktop/puluica%C3%A7%C3%A3o/historico.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoAlert - Histórico de Denúncias</title>
+    <link rel="stylesheet" href="./styles.css">
+    <style>
+        .report-item {
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 10px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid #4CAF50;
+            transition: transform 0.2s ease;
+        }
+        .report-item:hover {
+            transform: translateY(-2px);
+        }
+        .report-item.pending {
+            border-left-color: #ff9800;
+        }
+        .report-item.resolved {
+            border-left-color: #4CAF50;
+        }
+        .report-item.urgent {
+            border-left-color: #f44336;
+        }
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .report-type {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+        }
+        .report-status {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-pending {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        .status-resolved {
+            background: #e8f5e8;
+            color: #4caf50;
+        }
+        .status-progress {
+            background: #e3f2fd;
+            color: #2196f3;
+        }
+        .report-location {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .report-description {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .report-date {
+            font-size: 11px;
+            color: #999;
+        }
+        .filter-tabs {
+            display: flex;
+            margin: 15px 0;
+            background: #f5f5f5;
+            border-radius: 20px;
+            padding: 4px;
+        }
+        .filter-tab {
+            flex: 1;
+            padding: 8px;
+            text-align: center;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-tab.active {
+            background: #4CAF50;
+            color: white;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 12px;
+            color: white;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 20px;
+            font-weight: 700;
+            display: block;
+        }
+        .stat-label {
+            font-size: 10px;
+            opacity: 0.9;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone">
+        <div class="screen">
+            <div class="center" style="padding-top: 20px;">
+                <h2 style="color: #4CAF50; font-weight: 700; margin-bottom: 20px;">📋 Histórico de Denúncias</h2>
+                
+                <div class="stats-bar">
+                    <div class="stat">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Total</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Resolvidas</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">4</span>
+                        <span class="stat-label">Em Andamento</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">1</span>
+                        <span class="stat-label">Urgente</span>
+                    </div>
+                </div>
+                
+                <div class="filter-tabs">
+                    <div class="filter-tab active" data-filter="all">Todas</div>
+                    <div class="filter-tab" data-filter="pending">Pendentes</div>
+                    <div class="filter-tab" data-filter="resolved">Resolvidas</div>
+                </div>
+                
+                <div id="reportsList">
+                    <div class="report-item pending" data-status="pending">
+                        <div class="report-header">
+                            <span class="report-type">🏭 Poluição do Ar</span>
+                            <span class="report-status status-pending">Pendente</span>
+                        </div>
+                        <div class="report-location">📍 Rua Industrial, 123 - Centro</div>
+                        <div class="report-description">Fumaça excessiva saindo de chaminé da fábrica próxima ao rio. Cheiro forte de químicos.</div>
+                        <div class="report-date">Enviado em 15/12/2023</div>
+                    </div>
+                    
+                    <div class="report-item resolved" data-status="resolved">
+                        <div class="report-header">
+                            <span class="report-type">🌊 Poluição da Água</span>
+                            <span class="report-status status-resolved">Resolvida</span>
+                        </div>
+                        <div class="report-location">📍 Rio das Flores - Parque Municipal</div>
+                        <div class="report-description">Vazamento de óleo no rio causando morte de peixes. Autoridades intervieram rapidamente.</div>
+                        <div class="report-date">Resolvido em 12/12/2023</div>
+                    </div>
+                    
+                    <div class="report-item urgent" data-status="pending">
+                        <div class="report-header">
+                            <span class="report-type">⚠️ Vazamento Químico</span>
+                            <span class="report-status status-pending">Urgente</span>
+                        </div>
+                        <div class="report-location">📍 Avenida Principal, 456 - Industrial</div>
+                        <div class="report-description">Vazamento de substâncias químicas desconhecidas no solo. Área isolada, risco à saúde pública.</div>
+                        <div class="report-date">Enviado em 14/12/2023</div>
+                    </div>
+                    
+                    <div class="report-item pending" data-status="pending">
+                        <div class="report-header">
+                            <span class="report-type">🗑️ Lixo Urbano</span>
+                            <span class="report-status status-progress">Em Andamento</span>
+                        </div>
+                        <div class="report-location">📍 Praça Central - Jardim Botânico</div>
+                        <div class="report-description">Acúmulo de lixo reciclável não coletado há 3 dias. Atração de animais e mau cheiro.</div>
+                        <div class="report-date">Enviado em 13/12/2023</div>
+                    </div>
+                    
+                    <div class="report-item resolved" data-status="resolved">
+                        <div class="report-header">
+                            <span class="report-type">🔊 Poluição Sonora</span>
+                            <span class="report-status status-resolved">Resolvida</span>
+                        </div>
+                        <div class="report-location">📍 Rua das Flores, 789 - Residencial</div>
+                        <div class="report-description">Barulho excessivo de construção civil fora do horário permitido. Multa aplicada.</div>
+                        <div class="report-date">Resolvido em 10/12/2023</div>
+                    </div>
+                </div>
+                
+                <a href="file:///C:/Users/lumur/Desktop/puluica%C3%A7%C3%A3o/denunciar.html" class="btn" style="background: linear-gradient(135deg, #F44336, #D32F2F); margin-top: 20px;">➕ Nova Denúncia</a>
+                <a href="file:///C:/Users/lumur/Desktop/puluica%C3%A7%C3%A3o/home.html" class="btn" style="margin-top: 10px; background: linear-gradient(135deg, #9E9E9E, #757575);">⬅️ Voltar</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Filtros interativos
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                const reports = document.querySelectorAll('.report-item');
+                
+                reports.forEach(report => {
+                    if (filter === 'all') {
+                        report.style.display = 'block';
+                    } else {
+                        report.style.display = report.dataset.status === filter ? 'block' : 'none';
+                    }
+                });
+            });
+        });
+
+        // Interação com itens
+        document.querySelectorAll('.report-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const type = this.querySelector('.report-type').textContent;
+                const location = this.querySelector('.report-location').textContent;
+                const description = this.querySelector('.report-description').textContent;
+                
+                alert(`Detalhes da Denúncia:\n\n${type}\n${location}\n\n${description}\n\nStatus: ${this.querySelector('.report-status').textContent}`);
+            });
+        });
+    </script>
+
+
+</body></html>

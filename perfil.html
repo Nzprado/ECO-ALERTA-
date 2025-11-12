@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<!-- saved from url=(0063)file:///C:/Users/lumur/Desktop/puluica%C3%A7%C3%A3o/perfil.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoAlert - Perfil do Usuário</title>
+    <link rel="stylesheet" href="./styles.css">
+    <style>
+        .profile-header {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            margin: 0 auto 15px;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        .user-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .user-email {
+            font-size: 14px;
+            color: #666;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #4CAF50;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .menu-section {
+            margin: 25px 0;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            border-radius: 12px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .menu-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .menu-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-right: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .menu-content {
+            flex: 1;
+        }
+        .menu-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 2px;
+        }
+        .menu-subtitle {
+            font-size: 12px;
+            color: #666;
+        }
+        .menu-arrow {
+            font-size: 14px;
+            color: #ccc;
+        }
+        .badge {
+            background: #4CAF50;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        .settings-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            border-radius: 12px;
+            margin: 8px 0;
+        }
+        .toggle-label {
+            font-weight: 500;
+        }
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: #ccc;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .toggle-switch.active {
+            background: #4CAF50;
+        }
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+<body>
+    <div class="phone">
+        <div class="screen">
+            <div class="center" style="padding-top: 20px;">
+                <div class="profile-header">
+                    <div class="avatar">👤</div>
+                    <div class="user-name">João Silva</div>
+                    <div class="user-email">joao.silva@email.com</div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Denúncias</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">156</span>
+                        <span class="stat-label">Pontos</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Resolvidas</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">Dias Ativo</span>
+                    </div>
+                </div>
+                
+                <div class="menu-section">
+                    <div class="menu-item" onclick="window.location.href=&#39;historico.html&#39;">
+                        <div class="menu-icon">📋</div>
+                        <div class="menu-content">
+                            <div class="menu-title">Minhas Denúncias</div>
+                            <div class="menu-subtitle">Ver histórico completo</div>
+                        </div>
+                        <div class="menu-arrow">›</div>
+                    </div>
+                    
+                    <div class="menu-item" onclick="window.location.href=&#39;mapa.html&#39;">
+                        <div class="menu-icon">🗺️</div>
+                        <div class="menu-content">
+                            <div class="menu-title">Mapa de Poluição</div>
+                            <div class="menu-subtitle">Visualizar áreas afetadas</div>
+                        </div>
+                        <div class="menu-arrow">›</div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="menu-icon">🏆</div>
+                        <div class="menu-content">
+                            <div class="menu-title">Conquistas</div>
+                            <div class="menu-subtitle">Ver badges e medalhas</div>
+                        </div>
+                        <div class="badge">3</div>
+                        <div class="menu-arrow">›</div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="menu-icon">📊</div>
+                        <div class="menu-content">
+                            <div class="menu-title">Relatórios</div>
+                            <div class="menu-subtitle">Estatísticas pessoais</div>
+                        </div>
+                        <div class="menu-arrow">›</div>
+                    </div>
+                </div>
+                
+                <div class="menu-section">
+                    <h3 style="color: #666; font-size: 14px; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;">Configurações</h3>
+                    
+                    <div class="settings-toggle">
+                        <span class="toggle-label">Notificações de Poluição</span>
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-toggle">
+                        <span class="toggle-label">Alertas de Qualidade do Ar</span>
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-toggle">
+                        <span class="toggle-label">Compartilhar Localização</span>
+                        <div class="toggle-switch" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item" style="margin-top: 20px;">
+                        <div class="menu-icon" style="background: linear-gradient(135deg, #f44336, #d32f2f);">🚪</div>
+                        <div class="menu-content">
+                            <div class="menu-title">Sair da Conta</div>
+                            <div class="menu-subtitle">Fazer logout</div>
+                        </div>
+                        <div class="menu-arrow">›</div>
+                    </div>
+                </div>
+                
+                <a href="file:///C:/Users/lumur/Desktop/puluica%C3%A7%C3%A3o/home.html" class="btn" style="margin-top: 20px; background: linear-gradient(135deg, #9E9E9E, #757575);">⬅️ Voltar</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        function toggleSwitch(element) {
+            element.classList.toggle('active');
+        }
+    </script>
+
+
+</body></html>

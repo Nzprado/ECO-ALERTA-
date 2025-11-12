@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///C:/Users/lumur/Desktop/puluica%C3%A7%C3%A3o/login.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoAlert - Login / Cadastro</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="phone">
+        <div class="screen" style="background: linear-gradient(135deg, #4CAF50 0%, #87CEEB 100%);">
+            <div class="center" style="padding-top: 60px;">
+                <svg class="icon" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.9)"></circle>
+                    <path d="M30 50 Q50 30 70 50 Q50 70 30 50 Z" fill="#4CAF50"></path>
+                    <circle cx="50" cy="35" r="5" fill="#4CAF50"></circle>
+                    <path d="M40 45 L45 50 L60 35" stroke="#4CAF50" stroke-width="3" fill="none"></path>
+                </svg>
+                <h2 style="color: #fff; font-weight: 500; margin-bottom: 30px;">Login / Cadastro</h2>
+                <form id="loginForm">
+                    <input type="email" class="input" placeholder="E-mail" required="">
+                    <input type="password" class="input" placeholder="Senha" required="">
+                    <a href="file:///C:/Users/lumur/Desktop/puluica%C3%A7%C3%A3o/home.html" class="btn" onclick="return validateForm()">Entrar</a>
+                </form>
+                <p style="margin-top: 20px;"><a href="file:///C:/Users/lumur/Desktop/puluica%C3%A7%C3%A3o/login.html#" class="link">Criar conta</a></p>
+            </div>
+        </div>
+    </div>
+    <script>
+        function validateForm() {
+            const email = document.querySelector('input[type="email"]').value;
+            const password = document.querySelector('input[type="password"]').value;
+            if (!email || !password) {
+                alert('Por favor, preencha todos os campos.');
+                return false;
+            }
+            return true;
+        }
+    </script>
+
+
+</body></html>
